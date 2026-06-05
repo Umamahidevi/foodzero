@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --forest: #233100;
+    --olive: #5e6600;
+    --sage: #ecefe4;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-body text-ink bg-white antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5 {
+    @apply font-display;
+    /* Playfair "old style" lining figures look right for prices like $20 */
+    font-feature-settings: 'lnum' 0, 'onum' 1;
+  }
+
+  ::selection {
+    background: var(--olive);
+    color: #fff;
+  }
+}
+
+@layer components {
+  /* Centered content column — comfortable width, reliable px values */
+  .container-x {
+    @apply mx-auto w-full max-w-[1180px] px-6 sm:px-8 lg:px-12;
+  }
+
+  /* ---- Type scale (comfortable on-screen sizing) ---- */
+  .t-hero  { font-size: clamp(2.1rem, 5vw, 92px);   line-height: 1.05; }
+  .t-h1    { font-size: clamp(1.75rem, 4vw, 74px);  line-height: 1.08; }
+  .t-h2    { font-size: clamp(1.5rem, 3.3vw, 60px); line-height: 1.09; }
+  .t-h3    { font-size: clamp(1.15rem, 1.9vw, 34px);line-height: 1.15; }
+  .t-price { font-size: clamp(1.2rem, 2.2vw, 40px); line-height: 1; }
+  .t-feat  { font-size: clamp(1.1rem, 1.8vw, 32px); line-height: 1.12; }
+  .t-brand { font-size: clamp(2rem, 2.9vw, 54px);   line-height: 1.05; }
+  .t-body  { font-size: clamp(0.88rem, 0.9vw, 1.0625rem); line-height: 1.6; }
+  .t-eyebrow { font-size: clamp(0.8rem, 0.88vw, 0.92rem); line-height: 1.5; }
+  .t-meta  { font-size: clamp(0.76rem, 0.82vw, 0.9rem); line-height: 1.4; }
+
+  /* Primary filled button (olive) */
+  .btn-olive {
+    @apply inline-flex items-center justify-center bg-olive px-9 py-4 font-body text-sm font-medium uppercase tracking-[0.15em] text-white transition-all duration-300;
+  }
+  .btn-olive:hover {
+    @apply bg-forest;
+  }
+
+  /* Outline button used in headers / heroes */
+  .btn-outline {
+    @apply inline-flex items-center justify-center border border-white/80 px-8 py-3 font-display text-lg text-white transition-all duration-300;
+  }
+  .btn-outline:hover {
+    @apply bg-white text-forest;
+  }
+
+  .btn-outline-dark {
+    @apply inline-flex items-center justify-center border border-forest px-9 py-4 font-display text-lg text-forest transition-all duration-300;
+  }
+  .btn-outline-dark:hover {
+    @apply bg-forest text-white;
+  }
+
+  /* Dotted rule used above menu prices / under headings */
+  .dotted-rule {
+    border-bottom: 2px dotted currentColor;
+  }
+
+  .eyebrow {
+    @apply font-body text-sm leading-relaxed text-ash;
+  }
+}
+
+/* Hide number input spinners for the reservation form */
+input[type='date']::-webkit-calendar-picker-indicator {
+  filter: invert(10%);
+  cursor: pointer;
+}
